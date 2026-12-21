@@ -6,7 +6,7 @@
 <title>Hrachya Babujyan · CV</title>
 <meta name="description" content="Hrachya Babujyan, Staff Data Scientist. CV and contact details.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23007AFF'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-size='24' fill='white'%3EHB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/apple.css?v=22a5238e">
+<link rel="stylesheet" href="assets/apple.css?v=676558e4">
 <script defer src="assets/egg.js?v=e1453cb6"></script>
 </head>
 <body>
@@ -65,7 +65,10 @@
 <script>
 (() => {
   const r = document.documentElement, k = 'cv-theme', s = localStorage.getItem(k);
-  if (s) r.dataset.theme = s;
+  // follow the system appearance until a theme is picked with the toggle
+  const sys = matchMedia('(prefers-color-scheme: dark)');
+  if (s) r.dataset.theme = s; else r.dataset.theme = sys.matches ? 'dark' : 'light';
+  sys.addEventListener('change', e => { if (!localStorage.getItem(k)) r.dataset.theme = e.matches ? 'dark' : 'light'; });
   document.getElementById('theme-toggle').addEventListener('click', () => {
     const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     r.dataset.theme = dark ? 'light' : 'dark'; localStorage.setItem(k, r.dataset.theme);

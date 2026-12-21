@@ -515,3 +515,19 @@ body::before {
   .side .group:last-child .row::after { content: none; }
   .side .group:last-child .row > span:last-child::before { content: "•"; color: var(--tint); margin-right: 1.6mm; }
 }
+
+/* ---------- Dark mode readability: softer white, stronger secondary text, steadier glass behind small text ---------- */
+@media screen {
+  :root[data-theme="dark"] {
+    --label: rgba(255,255,255,.93); --label2: rgba(235,235,245,.74);
+    --glass: rgba(30,30,36,.62); --glass-strong: rgba(44,44,50,.74);
+  }
+  :root[data-theme="dark"] body { -webkit-font-smoothing: auto; }
+  :root[data-theme="dark"] .bullets, :root[data-theme="dark"] .secondary, :root[data-theme="dark"] .row.plain,
+  :root[data-theme="dark"] .prose p, :root[data-theme="dark"] .tag { letter-spacing: 0; }
+  :root[data-theme="dark"] .bullets { color: rgba(255,255,255,.88); }
+}
+@media screen {
+  /* links: Apple's higher-contrast dark blue for text, tiles keep the regular tint */
+  :root[data-theme="dark"] .row a, :root[data-theme="dark"] .tinted { color: #409cff; }
+}

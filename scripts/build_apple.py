@@ -95,7 +95,10 @@ page = f'''<!DOCTYPE html>
 <script>
 (() => {{
   const r = document.documentElement, k = 'cv-theme', s = localStorage.getItem(k);
-  if (s) r.dataset.theme = s;
+  // follow the system appearance until a theme is picked with the toggle
+  const sys = matchMedia('(prefers-color-scheme: dark)');
+  if (s) r.dataset.theme = s; else r.dataset.theme = sys.matches ? 'dark' : 'light';
+  sys.addEventListener('change', e => {{ if (!localStorage.getItem(k)) r.dataset.theme = e.matches ? 'dark' : 'light'; }});
   document.getElementById('theme-toggle').addEventListener('click', () => {{
     const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     r.dataset.theme = dark ? 'light' : 'dark'; localStorage.setItem(k, r.dataset.theme);
