@@ -1,0 +1,20 @@
+{
+  "name": "cv",
+  "version": "1.0.0",
+  "description": "Hrachya Babujyan's CV: a Liquid Glass style web page, a Material Design 3 version and a one-page PDF",
+  "scripts": {
+    "build:js": "esbuild src/md.js --bundle --minify --format=esm --outfile=docs/assets/md.js",
+    "build:html": "python3 scripts/build_html.py && python3 scripts/build_apple.py",
+    "build:pdf": "node scripts/render.mjs",
+    "build": "npm run build:js && npm run build:html && npm run build:pdf",
+    "shots": "node scripts/render.mjs --shots"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@material/material-color-utilities": "^0.4.0",
+    "@material/web": "^2.5.0",
+    "esbuild": "^0.28.2",
+    "puppeteer": "^26.3.0"
+  },
+  "private": true
+}
