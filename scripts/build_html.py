@@ -76,7 +76,7 @@ jobs_html = []
 for i,(logo,title,contract,company,dates,bullets) in enumerate(JOBS):
     if i: jobs_html.append('<md-divider></md-divider>')
     badge = ''
-    kind = ' · Contract' if contract else ''
+    kind = ' · Contract via Grid Dynamics' if contract else ''
     lis = ''.join(f'<li>{e(b)}</li>' for b in bullets)
     jobs_html.append(f'''<article class="job"><img src="assets/logos/{logo}.svg" alt="{e(company)} logo" width="48" height="48">
 <div><div class="job-head"><h3 class="md-typescale-title-medium">{e(title)}{badge}</h3><span class="dates md-typescale-label-medium">{e(dates)}</span></div>

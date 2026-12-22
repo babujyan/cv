@@ -19,7 +19,7 @@ def section(title, body, cls='', sid=''):
 
 jobs = []
 for logo, title, contract, company, dates, bullets in JOBS:
-    kind = ' · Contract' if contract else ''
+    kind = ' · Contract via Grid Dynamics' if contract else ''
     lis = ''.join(f'<li>{e(b)}</li>' for b in bullets)
     jobs.append(f'''<li class="job"><img src="../assets/logos/{logo}.svg" alt="{e(company)} logo" width="44" height="44">
 <div class="job-body"><div class="job-top"><h3>{e(title)}</h3><span class="secondary">{e(dates)}</span></div>
